@@ -1,0 +1,7 @@
+{
+  "decision": "ERROR",
+  "exit_code": 2,
+  "reasons": [
+    "lock_hash không khớp với nội dung lock"
+  ]
+}
