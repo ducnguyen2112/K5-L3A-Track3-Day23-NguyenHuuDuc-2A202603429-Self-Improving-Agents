@@ -38,6 +38,8 @@ def load_dev_trace(path: str) -> list[dict]:
                 row = json.loads(line)
             except json.JSONDecodeError as e:
                 raise ValueError(f"Dòng {line_num}: JSON lỗi: {e}")
+            if not isinstance(row, dict):
+                raise ValueError(f"Dòng {line_num}: trace phải là object JSON")
             split = row.get("split")
             if split != "dev":
                 raise SplitError(f"Dòng {line_num}: split='{split}' khác 'dev'")
@@ -85,8 +87,6 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
                     "split": "dev",
                     "event": event
                 })
-        if len(test_events) < 2:
-            continue  # cần tối thiểu 2 event test_result
         if key not in clusters_map:
             clusters_map[key] = {"task_ids": set(), "evidence": []}
         clusters_map[key]["task_ids"].add(task_id)
@@ -94,13 +94,14 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     # Lọc cụm đủ min_size
     result = []
-    for key, data in clusters_map.items():
-        task_ids = list(data["task_ids"])
-        if len(task_ids) >= min_size:
+    for key, data in sorted(clusters_map.items()):
+        task_ids = sorted(data["task_ids"])
+        if len(task_ids) >= min_size and len(data["evidence"]) >= 2:
             result.append(Cluster(
                 key=key,
                 task_ids=task_ids,
-                evidence=data["evidence"],
+                evidence=sorted(data["evidence"], key=lambda item: (
+                    item["task_id"], json.dumps(item["event"], sort_keys=True))),
                 hypothesis="",
                 split="dev"
             ))
