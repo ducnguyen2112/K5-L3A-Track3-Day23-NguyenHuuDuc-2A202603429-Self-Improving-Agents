@@ -1,4 +1,6 @@
 from dataclasses import dataclass
+import json
+from pathlib import Path
 
 
 class SplitError(ValueError):
@@ -23,7 +25,24 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    path = Path(path)
+    if not path.is_file():
+        raise OSError(f"Tệp không tồn tại: {path}")
+    rows = []
+    with path.open("r", encoding="utf-8") as f:
+        for line_num, line in enumerate(f, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as e:
+                raise ValueError(f"Dòng {line_num}: JSON lỗi: {e}")
+            split = row.get("split")
+            if split != "dev":
+                raise SplitError(f"Dòng {line_num}: split='{split}' khác 'dev'")
+            rows.append(row)
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +57,51 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("min_size phải >= 1")
+
+    # Gom task_id theo family:tag
+    clusters_map = {}  # key -> {task_ids: set, evidence: list}
+    for row in rows:
+        if row.get("split") != "dev":
+            raise SplitError(f"Dòng có split='{row.get('split')}' khác 'dev'")
+        if row.get("passed", True):
+            continue  # chỉ lấy task trượt
+        family = row.get("family")
+        failed_tags = row.get("failed_tags", [])
+        if not family or not failed_tags:
+            continue
+        tag = failed_tags[0]  # tag đầu tiên
+        key = f"{family}:{tag}"
+        task_id = row.get("task_id")
+        if not task_id:
+            continue
+        # Tìm event test_result
+        test_events = []
+        for event in row.get("events", []):
+            if event.get("type") == "test_result":
+                test_events.append({
+                    "task_id": task_id,
+                    "split": "dev",
+                    "event": event
+                })
+        if len(test_events) < 2:
+            continue  # cần tối thiểu 2 event test_result
+        if key not in clusters_map:
+            clusters_map[key] = {"task_ids": set(), "evidence": []}
+        clusters_map[key]["task_ids"].add(task_id)
+        clusters_map[key]["evidence"].extend(test_events)
+
+    # Lọc cụm đủ min_size
+    result = []
+    for key, data in clusters_map.items():
+        task_ids = list(data["task_ids"])
+        if len(task_ids) >= min_size:
+            result.append(Cluster(
+                key=key,
+                task_ids=task_ids,
+                evidence=data["evidence"],
+                hypothesis="",
+                split="dev"
+            ))
+    return result
