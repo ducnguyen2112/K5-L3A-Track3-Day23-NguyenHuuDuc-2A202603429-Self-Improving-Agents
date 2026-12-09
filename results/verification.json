@@ -1,0 +1,10 @@
+{
+  "additional_checks_sha256": "ce9c2360246b4c6782fabb63376755aad9cf178ed1cb242f99294d3420c24bc3",
+  "checked_at": "2026-12-09T21:19:12Z",
+  "command": "python -m pytest -q -m 'not docker and not live and not gpu and not stretch' tests additional_contract_checks.py",
+  "exit_code": 0,
+  "filesystem": "WSL Linux temporary directory",
+  "mode": "mock",
+  "output": "........................................................................ [ 79%]\n...................                                                      [100%]\n91 passed, 2 deselected in 120.58s (0:02:00)\n",
+  "python": "3.12.16"
+}

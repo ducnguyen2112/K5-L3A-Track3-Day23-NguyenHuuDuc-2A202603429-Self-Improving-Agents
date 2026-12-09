@@ -1,0 +1,33 @@
+{
+  "active": "v0",
+  "candidate_lock_ok": true,
+  "checked_at": "2026-12-09T21:26:20Z",
+  "cost_usd": "0",
+  "exported_cache_entries": 107,
+  "first_v1_val_trace_commit": "4fb79fb9b2f6162871e0da0321d72d6cff897163",
+  "freeze_commit": "4fb79fb9b2f6162871e0da0321d72d6cff897163",
+  "frozen_violations": [],
+  "ledger_calls": 110,
+  "ledger_trace_links_ok": true,
+  "lock_commit": "f0b515744c0121a0937f33661481c422d2e3ba22",
+  "ok": true,
+  "prereg_unchanged_from": "8a384a8",
+  "state_and_snapshot_checksums_ok": true,
+  "traces": {
+    "v0-dev": {
+      "passed": 9,
+      "rows": 20,
+      "sha256": "2a768ae961f8a2fa360e095a66c6890fcb349f8e7c51c0bcd7433f2b2cd0f531"
+    },
+    "v0-val": {
+      "passed": 20,
+      "rows": 40,
+      "sha256": "51ebaa2eb08c311158c43543770720ad770e6eaa286e8f6947252c2ef3bbf15c"
+    },
+    "v1-val": {
+      "passed": 28,
+      "rows": 40,
+      "sha256": "25c833965e5d7d00a7563f33d64be9702b6fc86ca775e0da8b68c35cdcc684ce"
+    }
+  }
+}

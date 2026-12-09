@@ -1,0 +1,24 @@
+{
+  "cache_hits": 80,
+  "checked_at": "2026-12-09T21:24:51Z",
+  "completion_tokens": 0,
+  "cost_usd": "0",
+  "lock_hash": "01b3948f2bb7ff91700558bca0821d7c09357a8330e1e08183e94897f2b9497f",
+  "matched_fields": [
+    "task_id",
+    "passed",
+    "critical",
+    "failed_tags"
+  ],
+  "matched_tasks": {
+    "v0": 40,
+    "v1": 40
+  },
+  "mode": "replay",
+  "ok": true,
+  "original_trace_hashes": {
+    "v0": "51ebaa2eb08c311158c43543770720ad770e6eaa286e8f6947252c2ef3bbf15c",
+    "v1": "25c833965e5d7d00a7563f33d64be9702b6fc86ca775e0da8b68c35cdcc684ce"
+  },
+  "prompt_tokens": 0
+}
