@@ -1,0 +1,12 @@
+{
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "hypothesis": "Ba t?c v? dev chunk ??u qua visible nh?ng tr??t evaluator v?i edge_empty. Issue y?u c?u t? ch?i ??u v?o r?ng v? size kh?ng d??ng, ??ng th?i gi? batch cu?i ch?a ??y; source hi?n ch? duy?t ??n len(items)-size+1. C?n ki?m tra ?i?u ki?n ??u v?o tr??c khi chia batch v? gi? batch cu?i theo h?p ??ng t?ng issue.",
+  "lesson": "For batching tasks, follow the issue's empty-input and size rules explicitly: when the contract rejects empty input or nonpositive size, reject those inputs before processing. Keep the final partial batch and preserve the order of items.",
+  "predicted_delta_pp": 15.0,
+  "predicted_token_change_pct": 5.0,
+  "target_cluster": "chunk:edge_empty"
+}
